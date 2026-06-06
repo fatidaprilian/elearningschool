@@ -1,20 +1,34 @@
-import { Outlet } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { Outlet, useLocation } from "react-router-dom";
 import { Sidebar } from "./components/Sidebar";
 import { Topbar } from "./components/Topbar";
 
 const Layout = () => {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const location = useLocation();
+
+  // Automatically close sidebar when navigation occurs
+  useEffect(() => {
+    setSidebarOpen(false);
+  }, [location.pathname]);
+
   return (
-    <div className="flex" style={{ minHeight: "100vh", backgroundColor: "var(--canvas)" }}>
+    <div className="app-layout">
       {/* Sidebar Component */}
-      <Sidebar />
+      <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+
+      {/* Backdrop for mobile drawer */}
+      {sidebarOpen && (
+        <div className="sidebar-backdrop" onClick={() => setSidebarOpen(false)} />
+      )}
 
       {/* Main Content Area */}
-      <main className="flex-col" style={{ flex: 1, overflowY: "auto", height: "100vh", backgroundColor: "var(--surface-soft)" }}>
+      <main className="main-content-area">
         {/* Topbar Component */}
-        <Topbar />
+        <Topbar onToggleSidebar={() => setSidebarOpen(!sidebarOpen)} />
 
         {/* Page Content */}
-        <div style={{ padding: "var(--space-xl)", maxWidth: "1280px", margin: "0 auto", width: "100%" }}>
+        <div className="page-container">
           <Outlet />
         </div>
       </main>

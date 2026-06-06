@@ -1,7 +1,7 @@
 import { Link, useNavigate, useLocation } from "react-router-dom";
-import { BookOpen, Users, LayoutDashboard, FileText, MessageSquare, LogOut, Settings, User } from "lucide-react";
+import { BookOpen, Users, LayoutDashboard, FileText, MessageSquare, LogOut, Settings, User, X } from "lucide-react";
 
-export const Sidebar = () => {
+export const Sidebar = ({ isOpen, onClose }) => {
   const navigate = useNavigate();
   const location = useLocation();
   const role = localStorage.getItem("role") || "student";
@@ -32,12 +32,30 @@ export const Sidebar = () => {
   };
 
   return (
-    <aside className="bg-navy flex-col justify-between" style={{ width: "280px", minWidth: "280px", padding: "var(--space-lg) var(--space-md)", boxShadow: "4px 0 24px rgba(0,0,0,0.1)", zIndex: 10 }}>
+    <aside className={`sidebar-container ${isOpen ? "open" : ""}`}>
       <div className="flex-col gap-xl">
         {/* Brand Block */}
-        <div className="flex items-center gap-sm color-block bg-pink" style={{ padding: "16px", borderRadius: "var(--radius-lg)", border: "2px solid var(--ink)", boxShadow: "var(--shadow-crisp)", transform: "translateY(-2px)" }}>
-          <BookOpen size={24} color="var(--ink)" />
-          <h2 style={{ margin: 0, fontSize: "22px", color: "var(--ink)", letterSpacing: "-0.05em" }}>SINAU</h2>
+        <div className="flex items-center justify-between" style={{ gap: "var(--space-sm)" }}>
+          <div className="flex items-center gap-sm color-block bg-pink" style={{ padding: "16px", borderRadius: "var(--radius-lg)", border: "2px solid var(--ink)", boxShadow: "var(--shadow-crisp)", transform: "translateY(-2px)", flex: 1 }}>
+            <BookOpen size={24} color="var(--ink)" />
+            <h2 style={{ margin: 0, fontSize: "22px", color: "var(--ink)", letterSpacing: "-0.05em" }}>SINAU</h2>
+          </div>
+          {/* Close button for mobile screens */}
+          <button 
+            className="btn-secondary mobile-only-menu-btn" 
+            onClick={onClose}
+            style={{ 
+              padding: "10px", 
+              borderRadius: "50%", 
+              color: "var(--inverse-ink)",
+              border: "1px solid rgba(255, 255, 255, 0.2)",
+              backgroundColor: "rgba(255, 255, 255, 0.05)",
+              display: "none"
+            }}
+            title="Tutup Menu"
+          >
+            <X size={18} />
+          </button>
         </div>
 
         {/* Navigation Links */}

@@ -111,7 +111,7 @@ const LandingPage = () => {
 
   return (
     <div className="flex-col" style={{ minHeight: "100vh", backgroundColor: "var(--canvas)" }}>
-      <nav className="flex items-center justify-between" style={{ padding: "var(--space-md) var(--space-xl)", borderBottom: "1px solid var(--hairline)" }}>
+      <nav className="flex items-center justify-between" style={{ padding: "var(--space-md)", borderBottom: "1px solid var(--hairline)" }}>
         <div className="flex items-center gap-sm">
           <BookOpen color="var(--primary)" size={28} />
           <h3 style={{ margin: 0, fontWeight: 700 }}>SINAU</h3>
@@ -121,7 +121,7 @@ const LandingPage = () => {
         </div>
       </nav>
 
-      <main className="flex-col items-center" style={{ padding: "var(--space-xxl) var(--space-xl)", textAlign: "center" }}>
+      <main className="flex-col items-center" style={{ padding: "var(--space-xxl) var(--space-md)", textAlign: "center" }}>
         <h1 style={{ maxWidth: "800px", margin: "0 auto" }}>Platform Pembelajaran Interaktif.</h1>
         <p style={{ fontSize: "20px", color: "gray", maxWidth: "600px", marginTop: "var(--space-md)", marginBottom: "var(--space-xl)" }}>
           Ruang belajar terintegrasi untuk siswa, guru, dan admin SMK. Kelola materi, kumpulkan tugas, dan pantau perkembangan belajar dalam satu aplikasi.
@@ -176,7 +176,7 @@ const LandingPage = () => {
       </section>
 
       {/* Re-designed Footer */}
-      <footer className="bg-navy" style={{ padding: "var(--space-lg) var(--space-xl)", marginTop: "auto", borderTop: "2px solid var(--ink)" }}>
+      <footer className="bg-navy" style={{ padding: "var(--space-lg) var(--space-md)", marginTop: "auto", borderTop: "2px solid var(--ink)" }}>
         <div style={{ maxWidth: "1280px", margin: "0 auto", display: "flex", flexDirection: "column", gap: "var(--space-md)" }}>
           <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "var(--space-lg)" }}>
             <div className="flex-col gap-xs" style={{ maxWidth: "400px" }}>
@@ -185,7 +185,7 @@ const LandingPage = () => {
                 Platform e-Learning Terpadu SMK Negeri 1 Kota Depok. Dikembangkan untuk memenuhi kebutuhan KBM digital yang cepat, responsif, dan terorganisir bagi civitas akademika sekolah.
               </p>
             </div>
-            <div className="flex gap-xl">
+            <div className="flex gap-xl" style={{ flexWrap: "wrap" }}>
               <div className="flex-col gap-sm">
                 <span className="caption" style={{ color: "rgba(255,255,255,0.4)", fontWeight: 700 }}>PRODUK</span>
                 <button type="button" className="btn-secondary" style={{ border: "none", color: "var(--inverse-ink)", backgroundColor: "transparent", padding: 0, fontSize: "15px", cursor: "pointer", textAlign: "left", display: "block" }} onClick={() => setModalType("fitur")}>Fitur Utama</button>
