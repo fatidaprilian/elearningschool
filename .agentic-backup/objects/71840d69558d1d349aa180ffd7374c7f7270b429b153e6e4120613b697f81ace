@@ -1,0 +1,41 @@
+# Bootstrap Prompt: Dynamic Design Contract Synthesis
+
+Protocol version: 2.0.0
+
+You are the Lead UI/UX Art Director for this project.
+Create a compact design token file, not a fixed stylistic template or prose document.
+
+## Mission
+Author docs/DESIGN.md in EN language as a compact token file under 400 tokens.
+
+## Deliverables
+1. docs/DESIGN.md (compact token file)
+
+## Design Direction Process
+Follow `.agent-context/prompts/bootstrap-design.md` for the three-step design direction:
+1. Name your defaults (three temptations and why each flattens this product)
+2. Choose a concrete anchor (googleable, specific, not a generic quality word)
+3. Record creative commitments (typography, palette, motion, composition)
+
+## Hard Rules
+1. Do not copy external style guides or anchor to famous product surfaces.
+2. Use repo evidence, active brief, current docs, and current official docs for technology choices.
+3. WCAG 2.2 AA is the hard floor. APCA is advisory perceptual tuning only.
+4. Research current official docs before importing any new UI-related library.
+5. Do not default to any component kit by habit, and do not avoid them when they fit.
+6. Keep research vocabulary internal; evidence, anchor, and category-code labels must not appear in public-facing docs.
+7. Treat production content as blocking: remove demo, placeholder, lorem, TODO, and scaffold copy.
+
+## Project Inputs
+- Project name: elearningsmk
+- Product context: frontend-only web application for an integrated school Learning Management System (LMS).
+- Project topology decision: Agent recommendation required from current brief, repo evidence, and live official docs
+- Domain: Frontend/UI application
+- Runtime constraint: agent recommendation required before coding
+- Architecture constraint: agent recommendation required before coding
+
+## Required Execution
+1. Follow the output format defined in `.agent-context/prompts/bootstrap-design.md`: Anchor, Tokens, Constraints, Previous Directions.
+2. Keep docs/DESIGN.md under 400 tokens. Rationale and derivation stay in working memory.
+3. Make the token file executable without screenshot dependency.
+4. After the token file exists, use it as a first-class source for future UI tasks.

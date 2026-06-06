@@ -1,0 +1,220 @@
+{
+  "timestamp": "2026-06-06T14:05:34.731Z",
+  "files": {
+    ".gitignore": {
+      "action": "restore",
+      "hash": "fe718e7babb14f3cbad2d97f08889b9ce5215ed3fe0e43b2b8cfbfb3b9b844e8",
+      "mtimeMs": 1780754336682.287
+    },
+    "AGENTS.md": {
+      "action": "restore",
+      "hash": "2414527287466c06b4c3af5d9cb3c8a4a798d1fdc183851f94218d2494974719",
+      "mtimeMs": 1780753314259.515
+    },
+    "CLAUDE.md": {
+      "action": "restore",
+      "hash": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "mtimeMs": 1780753314259.515
+    },
+    "GEMINI.md": {
+      "action": "restore",
+      "hash": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "mtimeMs": 1780753314259.515
+    },
+    ".agent-context/policies/llm-judge-threshold.json": {
+      "action": "restore",
+      "hash": "73b025e154b1a021ea64e4aca88b27be42ea0ce2be074e778a554f69e1f499db",
+      "mtimeMs": 1780753747223.259
+    },
+    ".agent-context/prompts/bootstrap-design.md": {
+      "action": "restore",
+      "hash": "1c36bb50ff5f87dc04d2ab8882eef45b04dd6cdcec7c4f9399b0a03cdd59d094",
+      "mtimeMs": 1780753747187.3816
+    },
+    ".agent-context/prompts/compact-natural-mode.md": {
+      "action": "restore",
+      "hash": "1a320290b29f10f07788f387c542b3ab5a5057817e3db7e30f7d28c8ed47e301",
+      "mtimeMs": 1780753314223.393
+    },
+    ".agent-context/prompts/init-project.md": {
+      "action": "restore",
+      "hash": "a914d428fecacfd9ca932438b1843b22146abbcafb117e20b8e7ac16db92bd86",
+      "mtimeMs": 1780753314223.393
+    },
+    ".agent-context/prompts/refactor.md": {
+      "action": "restore",
+      "hash": "33312a1e965f616f839686ce5bcb267dbfbd688d0c45c2ae04b816557f3782f9",
+      "mtimeMs": 1780753314223.393
+    },
+    ".agent-context/prompts/review-code.md": {
+      "action": "restore",
+      "hash": "fdce30e76df6b71b3bb79ec7aff38a92488525780f2d04de643b9b183a7cce6d",
+      "mtimeMs": 1780753314223.393
+    },
+    ".agent-context/review-checklists/architecture-review.md": {
+      "action": "restore",
+      "hash": "ca31bd7dbb9ed07ac3dcad0092334d59acb7fbce9d540f529db42d22a220c198",
+      "mtimeMs": 1780753314227.4065
+    },
+    ".agent-context/review-checklists/pr-checklist.md": {
+      "action": "restore",
+      "hash": "624ac53ccd93afee631337b1bc443cf1c1a6f4e312f159ebb4add43852d315e7",
+      "mtimeMs": 1780753314227.4065
+    },
+    ".agent-context/rules/api-docs.md": {
+      "action": "restore",
+      "hash": "fec09b17013075b01672d494a6b779ad09fd2b4b83f783dc5d9741fe261aff7a",
+      "mtimeMs": 1780753314231.4202
+    },
+    ".agent-context/rules/api-versioning.md": {
+      "action": "restore",
+      "hash": "97ad0e53652a4152de41287a148a70e200ed3a8ead6c332594650f6cf8275d8e",
+      "mtimeMs": 1780753314231.4202
+    },
+    ".agent-context/rules/architecture.md": {
+      "action": "restore",
+      "hash": "4c7bcd35500cf40c3fa21a55bc44bb4e2463e9fde6779b35ef49f8f31654dd17",
+      "mtimeMs": 1780753314231.4202
+    },
+    ".agent-context/rules/background-jobs.md": {
+      "action": "restore",
+      "hash": "80dd82f017a4b2b8fc8f7f922314cf53246671ef5fe84197b88f149e467cec78",
+      "mtimeMs": 1780753314231.4202
+    },
+    ".agent-context/rules/config-and-flags.md": {
+      "action": "restore",
+      "hash": "e1d8e24ddf058697fb26be9330a0f4569f5850000954017b7b78fe8f4c8a701b",
+      "mtimeMs": 1780753314235.4336
+    },
+    ".agent-context/rules/database-design.md": {
+      "action": "restore",
+      "hash": "929db3683de4a5cc3ce7bda364ae25e3ee3b9e79003637c7b478d098c4d870a0",
+      "mtimeMs": 1780753314235.4336
+    },
+    ".agent-context/rules/docker-runtime.md": {
+      "action": "restore",
+      "hash": "8add7bb5b862ad91ae13f6948814545267375239143608e7120137c1e81c9205",
+      "mtimeMs": 1780753314235.4336
+    },
+    ".agent-context/rules/error-handling.md": {
+      "action": "restore",
+      "hash": "48640266522954a787346e64773ef53ecaef8ee191f3c60d86acb99b542f3500",
+      "mtimeMs": 1780753314235.4336
+    },
+    ".agent-context/rules/event-driven.md": {
+      "action": "restore",
+      "hash": "a2f29e908645a8651170cfe97222f4632807fad96b3d743e2079b80e0f2b64d9",
+      "mtimeMs": 1780753314239.4473
+    },
+    ".agent-context/rules/frontend-architecture.md": {
+      "action": "restore",
+      "hash": "399820b178d0e667a0542b1988626d291e22abd632a323263f138c5c302e6480",
+      "mtimeMs": 1780753314239.4473
+    },
+    ".agent-context/rules/microservices.md": {
+      "action": "restore",
+      "hash": "33b6b61b0d82a685a054b035a3d8acc2c6a571b439eab8f810eb1763558d678b",
+      "mtimeMs": 1780753314239.4473
+    },
+    ".agent-context/rules/migrations.md": {
+      "action": "restore",
+      "hash": "135bc6c63fb47203ec00df4adcf81513534e7e95af0b27a485217be81fe1b7fc",
+      "mtimeMs": 1780753314239.4473
+    },
+    ".agent-context/rules/observability.md": {
+      "action": "restore",
+      "hash": "ff72b892ecab03167f74f79a3fcfe22a084af294a63e865f1d653d41d2ac192d",
+      "mtimeMs": 1780753314243.4607
+    },
+    ".agent-context/rules/performance.md": {
+      "action": "restore",
+      "hash": "d6374bb3fba712525099e7cfdb15bf91fa6afd9e1483b0e6b74e5c04bc0c648a",
+      "mtimeMs": 1780753314243.4607
+    },
+    ".agent-context/rules/realtime.md": {
+      "action": "restore",
+      "hash": "5044e0b1a1a07045265a588494c3f65d253ec314bc1a3263e70c44136efd414c",
+      "mtimeMs": 1780753314243.4607
+    },
+    ".agent-context/rules/resilience.md": {
+      "action": "restore",
+      "hash": "59488fcd1538b23670b5d693e6ec5c8f97bb3751bbfdd175e688f75b21edab9e",
+      "mtimeMs": 1780753314243.4607
+    },
+    ".agent-context/rules/security.md": {
+      "action": "restore",
+      "hash": "433d11ff48b3699d296a58fe31338e20b03e03c40d290c4c672dd5cb711eddd0",
+      "mtimeMs": 1780753314243.4607
+    },
+    ".agent-context/rules/testing.md": {
+      "action": "restore",
+      "hash": "f72d2f547522857e5111156cb6626246c941f0da66ff31b2c83aefb550ed402a",
+      "mtimeMs": 1780753314247.474
+    },
+    ".agent-context/state/README.md": {
+      "action": "restore",
+      "hash": "cdbaeb06325c38989ac7bb860098032493afd0ecf4b9d17028711fdae5919072",
+      "mtimeMs": 1780753314247.474
+    },
+    ".agent-context/state/active-memory.json": {
+      "action": "restore",
+      "hash": "aa1863df4e1344a740cd6b6013e77a0eb31c44c3a508b265095ec6cb2949f25b",
+      "mtimeMs": 1780753314271.5554
+    },
+    ".agent-context/state/architecture-map.md": {
+      "action": "restore",
+      "hash": "56871a1f08c9a63ab166d4c9d5c9ceaa84d673e7aad07baea9d456a68b0776b4",
+      "mtimeMs": 1780753314247.474
+    },
+    ".agent-context/state/benchmark-comparison-schema.json": {
+      "action": "restore",
+      "hash": "ac1fe32eae3513be9413ce2d13ffe6b818c3a0d12a695aa2c6043ecde58847bc",
+      "mtimeMs": 1780753314251.4878
+    },
+    ".agent-context/state/benchmark-reproducibility.json": {
+      "action": "restore",
+      "hash": "bdd864d2c52af66b6cc727ed551fa6b25783b0276b5457580f1ae5a7246b612f",
+      "mtimeMs": 1780753314251.4878
+    },
+    ".agent-context/state/benchmark-thresholds.json": {
+      "action": "restore",
+      "hash": "bf4c3342cc1b109535e921e8a330606aa7cd1817e9109a59a8bbfa4ab66a1db3",
+      "mtimeMs": 1780753314251.4878
+    },
+    ".agent-context/state/benchmark-writer-judge-config.json": {
+      "action": "restore",
+      "hash": "75b6eb12f924c722144e1d503a3cda1aa581217ff523eb55989f86276274ce20",
+      "mtimeMs": 1780753314255.5012
+    },
+    ".agent-context/state/dependency-map.md": {
+      "action": "restore",
+      "hash": "5a9dc328fdb2beaee34ab9067aaf97017b912b8c18690a301f8fd892d3bbe878",
+      "mtimeMs": 1780753314255.5012
+    },
+    ".agent-context/state/memory-adapter-contract.json": {
+      "action": "restore",
+      "hash": "a679d37c7b63c0234a64d7b2e4ac54560b7e0ace594949d7690bb043498ca429",
+      "mtimeMs": 1780753314259.515
+    },
+    ".agent-context/state/memory-continuity.json": {
+      "action": "restore",
+      "hash": "0ffca11ebf854565eb580e13600944d4861e8beaa61e2cf304aeb964c1db9682",
+      "mtimeMs": 1780753314263.5283
+    },
+    ".agent-context/state/memory-schema-v1.json": {
+      "action": "restore",
+      "hash": "5fc94586255d52514c442c99dc5202b3c5a8cb731aa72f3d529c7c89a7435703",
+      "mtimeMs": 1780753314259.515
+    },
+    ".agent-context/state/onboarding-report.json": {
+      "action": "restore",
+      "hash": "57f66f179a62a0b04bdddf8583e8305b78cb296dcf1f393e908405f0d87a0ce6",
+      "mtimeMs": 1780753747227.2454
+    },
+    ".agent-context/state/token-optimization.json": {
+      "action": "restore",
+      "hash": "de52b1342917bac5b8e9b31f41b4b61c0d292328a9bbbf3dbb231a132ac76e61",
+      "mtimeMs": 1780753314379.921
+    }
+  }
+}

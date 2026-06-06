@@ -1,0 +1,369 @@
+{
+  "cliVersion": "4.3.9",
+  "generatedAt": "2026-06-06T13:49:07.228Z",
+  "operationMode": "upgrade",
+  "selectedProfile": "balanced",
+  "projectScope": {
+    "key": "both",
+    "label": "Both (frontend + backend)"
+  },
+  "projectTopology": null,
+  "runtimeDecision": {
+    "mode": "agent-decision-required",
+    "explicitStack": null,
+    "detectedStackEvidence": null,
+    "detectedAdditionalStackEvidence": []
+  },
+  "architectureDecision": {
+    "mode": "agent-decision-required",
+    "explicitBlueprint": null,
+    "detectedBlueprintEvidence": null
+  },
+  "selectedStack": null,
+  "selectedAdditionalStacks": [],
+  "selectedBlueprint": null,
+  "selectedAdditionalBlueprints": [],
+  "ruleLoadingPolicy": {
+    "canonicalSource": "AGENTS.md",
+    "stackLoadingMode": "lazy",
+    "domainRuleLoadingMode": "lazy",
+    "loadedOnDemand": true,
+    "primaryStack": null,
+    "additionalStacks": [],
+    "agentDecisionRequired": true
+  },
+  "ciGuardrailsEnabled": true,
+  "localOnly": false,
+  "setupDurationMs": 135,
+  "runtimeEnvironment": {
+    "selected": "linux-wsl",
+    "selectedLabel": "Linux / WSL",
+    "detected": "linux-wsl",
+    "detectedLabel": "Linux / WSL",
+    "detectionSource": "WSL environment markers"
+  },
+  "containerizationStrategy": {
+    "selected": null,
+    "developmentRequired": false,
+    "productionRequired": false,
+    "materializationRequired": false,
+    "requiredRuleFile": null,
+    "commandExecutionPolicy": null
+  },
+  "tokenOptimization": {
+    "schemaVersion": "token-optimization-v1",
+    "enabled": true,
+    "selectedAgent": "copilot",
+    "preferredShellProxy": "native-fallback",
+    "externalProxy": {
+      "detected": false,
+      "version": null,
+      "detectionError": "Unknown external proxy detection error"
+    },
+    "commandRewriteMappings": [
+      {
+        "rawCommand": "ls -la",
+        "optimizedCommand": "rtk ls .",
+        "reason": "Directory listings are grouped and compacted before entering the model context."
+      },
+      {
+        "rawCommand": "tree",
+        "optimizedCommand": "rtk ls .",
+        "reason": "Large trees are summarized without losing high-signal structure."
+      },
+      {
+        "rawCommand": "cat file.ext",
+        "optimizedCommand": "rtk read file.ext",
+        "reason": "File reads keep signatures and relevant lines while trimming boilerplate."
+      },
+      {
+        "rawCommand": "rg pattern .",
+        "optimizedCommand": "rtk grep \"pattern\" .",
+        "reason": "Search hits are grouped and deduplicated for faster reasoning."
+      },
+      {
+        "rawCommand": "git status",
+        "optimizedCommand": "ascx git status",
+        "reason": "ASCX condenses status output while preserving changed-file evidence and raw tee safety."
+      },
+      {
+        "rawCommand": "git diff",
+        "optimizedCommand": "ascx git diff",
+        "reason": "ASCX preserves changed files, hunk anchors, binary/deleted markers, truncation notes, and raw tee safety."
+      },
+      {
+        "rawCommand": "git log -n 10",
+        "optimizedCommand": "rtk git log -n 10",
+        "reason": "History is converted to compact one-line summaries."
+      },
+      {
+        "rawCommand": "npm test",
+        "optimizedCommand": "ascx npm test",
+        "reason": "ASCX preserves exit code, failing tests, assertions, file paths, and raw tee safety."
+      },
+      {
+        "rawCommand": "npm run build",
+        "optimizedCommand": "rtk err npm run build",
+        "reason": "Build runs return errors and warnings only for quicker remediation."
+      },
+      {
+        "rawCommand": "tsc --noEmit",
+        "optimizedCommand": "rtk tsc",
+        "reason": "TypeScript diagnostics are grouped by file with less repetition."
+      },
+      {
+        "rawCommand": "eslint .",
+        "optimizedCommand": "rtk lint",
+        "reason": "Lint output is grouped by rule and location to reduce token churn."
+      },
+      {
+        "rawCommand": "docker ps",
+        "optimizedCommand": "rtk docker ps",
+        "reason": "Container state is summarized into compact rows."
+      },
+      {
+        "rawCommand": "kubectl get pods",
+        "optimizedCommand": "rtk kubectl pods",
+        "reason": "Kubernetes output is condensed and stable for agent consumption."
+      }
+    ],
+    "outputFoldingStrategy": {
+      "mode": "compact-high-signal-output",
+      "appliesTo": [
+        "shell-command-output",
+        "test-output",
+        "build-output",
+        "diff-output",
+        "log-output"
+      ],
+      "preserveAlways": [
+        "exit-code",
+        "failing-command",
+        "file-and-line",
+        "error-message",
+        "actionable-warning"
+      ],
+      "foldByDefault": [
+        "repeated-success-lines",
+        "large-unchanged-diff-context",
+        "verbose-install-progress",
+        "duplicated-stack-frames",
+        "low-signal-directory-noise"
+      ],
+      "nativeFallback": [
+        "prefer --stat or --name-only before full diff",
+        "prefer focused rg queries before broad file dumps",
+        "prefer failure-focused test reporters when available",
+        "summarize long logs before hydrating full detail"
+      ],
+      "safetyBoundary": [
+        "never hide failing checks",
+        "never drop the command that produced output",
+        "never persist secrets into summaries",
+        "hydrate full output only when the compact summary is insufficient"
+      ]
+    },
+    "generatedAt": "2026-06-06T13:41:54.386Z"
+  },
+  "memoryContinuity": {
+    "schemaVersion": "memory-continuity-v1",
+    "enabled": true,
+    "hydrationMode": "progressive-disclosure",
+    "adapters": [
+      "claude-code",
+      "gemini-cli",
+      "vscode-chat"
+    ],
+    "retrieval": {
+      "sessionStartIndexLimit": 8,
+      "fullHydrationLimit": 2
+    },
+    "privacy": {
+      "redactPrivateTags": true,
+      "redactInlineSensitivePatterns": true
+    },
+    "generatedAt": "2026-06-06T13:41:54.263Z"
+  },
+  "responseCompression": {
+    "enabled": true,
+    "mode": "compact-natural-mode",
+    "defaultOn": true,
+    "promptFile": ".agent-context/prompts/compact-natural-mode.md",
+    "appliesTo": "agent-final-responses",
+    "commandOutputBoundary": "ASCX handles command-output compression separately"
+  },
+  "autoDetection": {
+    "detectedStack": null,
+    "detectedAdditionalStacks": [],
+    "detectedBlueprint": null,
+    "detectedAdditionalBlueprints": [],
+    "confidenceLabel": null,
+    "confidenceScore": 0,
+    "confidenceGap": 0,
+    "detectionReasoning": "No known project markers were detected.",
+    "rankedCandidates": [],
+    "evidence": [],
+    "detectionTransparency": {
+      "declaredAt": "2026-06-06T13:49:07.121Z",
+      "declarationType": "existing-project",
+      "declarationShown": true,
+      "detectionSummary": "I did not find enough stack markers to auto-detect this project confidently.",
+      "activeRulesSummary": {
+        "canonicalSource": "AGENTS.md",
+        "compiledRulebook": null,
+        "legacyThinAdapters": [],
+        "generatedBridgeAdapters": [
+          "CLAUDE.md",
+          "GEMINI.md"
+        ],
+        "stackLoadingMode": "lazy",
+        "domainRuleLoadingMode": "lazy",
+        "selectedProfile": "balanced",
+        "selectedProfileDisplayName": "Balanced",
+        "blockingSeverities": [
+          "critical",
+          "high"
+        ],
+        "ciGuardrailsEnabled": true
+      },
+      "majorConstraints": [
+        "Preserve existing project markers and avoid forced stack migration.",
+        "Use runtime markers as evidence only unless the user already recorded an explicit runtime constraint.",
+        "Upgrade keeps prior explicit onboarding constraints but does not create new stack or blueprint decisions."
+      ],
+      "quickConfirmation": {
+        "offered": false,
+        "response": "upgrade-auto",
+        "source": "upgrade-assistant"
+      },
+      "decision": {
+        "mode": "upgrade-auto",
+        "selectedStackFileName": "agent-decision-runtime.md",
+        "selectedBlueprintFileName": "agent-decision-architecture.md"
+      }
+    },
+    "uiScope": {
+      "isUiScopeLikely": true,
+      "signalReasons": [
+        "onboarding project scope: both"
+      ],
+      "workspaceUiEntries": [],
+      "frontendEvidenceMetrics": {
+        "scannedFileCount": 0,
+        "hardcodedColorCount": 0,
+        "propDrillingCandidateCount": 0,
+        "mediaQueryCount": 0,
+        "tailwindBreakpointUsageCount": 0,
+        "arbitraryBreakpointCount": 0,
+        "uniqueMediaWidthCount": 0,
+        "structuredClassAttributeCount": 0,
+        "boundClassExpressionCount": 0,
+        "inlineStyleObjectCount": 0,
+        "inlineStyleBindingCount": 0,
+        "inlineStyleTokenBypassCount": 0
+      },
+      "designEvidenceSummary": {
+        "summaryVersion": "v1",
+        "source": "lightweight-static-scan",
+        "scanRootRelativePaths": [
+          "."
+        ],
+        "scannedFileCount": 0,
+        "cssVariables": {
+          "definitionCount": 0,
+          "referenceCount": 0,
+          "sampleNames": [],
+          "categoryCounts": {
+            "color": 0,
+            "spacing": 0,
+            "radius": 0,
+            "shadow": 0,
+            "typography": 0,
+            "motion": 0,
+            "other": 0
+          }
+        },
+        "colors": {
+          "hardcodedCount": 0,
+          "kindCounts": {
+            "hex": 0,
+            "rgb": 0,
+            "hsl": 0,
+            "oklch": 0,
+            "other": 0
+          },
+          "sampleValues": []
+        },
+        "spacing": {
+          "rawValueCount": 0,
+          "sampleValues": []
+        },
+        "radius": {
+          "rawValueCount": 0,
+          "sampleValues": []
+        },
+        "shadow": {
+          "rawValueCount": 0,
+          "sampleValues": []
+        },
+        "typography": {
+          "fontFamilyCount": 0,
+          "fontSizeCount": 0,
+          "lineHeightCount": 0,
+          "letterSpacingCount": 0,
+          "fontFamilySamples": [],
+          "fontSizeSamples": [],
+          "lineHeightSamples": [],
+          "letterSpacingSamples": []
+        },
+        "motion": {
+          "transitionCount": 0,
+          "animationCount": 0,
+          "durationCount": 0,
+          "durationSamples": []
+        },
+        "tailwind": {
+          "breakpointUsageCount": 0,
+          "arbitraryBreakpointCount": 0,
+          "utilityFamilyCounts": {},
+          "utilityFamilySamples": []
+        },
+        "componentInventory": {
+          "componentFileCount": 0,
+          "pageFileCount": 0,
+          "layoutFileCount": 0,
+          "surfaceFileSamples": []
+        },
+        "structuredInspection": {
+          "mode": "attribute-aware-static-scan",
+          "classAttributeCount": 0,
+          "boundClassExpressionCount": 0,
+          "inlineStyleObjectCount": 0,
+          "inlineStyleBindingCount": 0,
+          "classAttributeSamples": [],
+          "inlineStyleSamples": [],
+          "utilityFamilyCounts": {},
+          "utilityFamilySamples": [],
+          "inlineTokenBypassSignals": {
+            "hardcodedColorCount": 0,
+            "rawSpacingCount": 0,
+            "rawRadiusCount": 0,
+            "rawShadowCount": 0,
+            "cssVariableReferenceCount": 0
+          }
+        },
+        "tokenBypassSignals": {
+          "hardcodedColorCount": 0,
+          "rawSpacingCount": 0,
+          "rawRadiusCount": 0,
+          "rawShadowCount": 0,
+          "inlineHardcodedColorCount": 0,
+          "inlineRawSpacingCount": 0,
+          "inlineRawRadiusCount": 0,
+          "inlineRawShadowCount": 0,
+          "inlineCssVariableReferenceCount": 0
+        }
+      }
+    }
+  }
+}

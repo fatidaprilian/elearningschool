@@ -1,0 +1,350 @@
+:root {
+  /* Figma Tool Aesthetics Palette */
+  --ink: #1c1c1c;
+  --ink-secondary: #555555;
+  --ink-muted: #777777;
+  --ink-faint: #999999;
+  --inverse-ink: #f2f2f2;
+  --canvas: #ffffff;
+  --surface-soft: #f5f5f5;
+  --hairline: #e6e6e6;
+  
+  /* Vibrant Blocks (OKLCH approximations) */
+  --block-lime: #d4ff70;
+  --block-lilac: #e3d9ff;
+  --block-navy: #1f2937;
+  --block-mint: #b2f5ea;
+  --block-pink: #fbcfe8;
+  --block-cream: #fef3c7;
+  --block-coral: #ffd0b5;
+
+  /* Primary Brand (often a sharp blue/purple or just black in Figma) */
+  --primary: #2563eb;
+  --on-primary: #ffffff;
+
+  /* Accent */
+  --accent-magenta: #e11d48;
+  --semantic-success: #16a34a;
+
+  /* Spacing Rhythm (Dense, tool-like) */
+  --space-xxs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-xxl: 64px;
+  --space-section: 120px;
+
+  /* Radius (Pill shapes and sharp boxes) */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+
+  /* Box Shadows (Crisp and defined) */
+  --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.05);
+  --shadow-crisp: 4px 4px 0px rgba(0,0,0,1);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--surface-soft);
+  color: var(--ink);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Typography Scale */
+h1 { font-size: clamp(32px, 5vw, 64px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; }
+h2 { font-size: clamp(24px, 4vw, 48px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; }
+h3 { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
+p { font-size: 16px; }
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.caption {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Layout Utilities */
+.flex { display: flex; }
+.flex-col { display: flex; flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+
+.gap-xxs { gap: var(--space-xxs); }
+.gap-xs { gap: var(--space-xs); }
+.gap-sm { gap: var(--space-sm); }
+.gap-md { gap: var(--space-md); }
+.gap-lg { gap: var(--space-lg); }
+.gap-xl { gap: var(--space-xl); }
+
+.mt-xs { margin-top: var(--space-xs); }
+.mt-sm { margin-top: var(--space-sm); }
+.mt-md { margin-top: var(--space-md); }
+.mt-lg { margin-top: var(--space-lg); }
+.mt-xl { margin-top: var(--space-xl); }
+
+.mb-xs { margin-bottom: var(--space-xs); }
+.mb-sm { margin-bottom: var(--space-sm); }
+
+.pb-xs { padding-bottom: var(--space-xs); }
+.pb-sm { padding-bottom: var(--space-sm); }
+.pb-md { padding-bottom: var(--space-md); }
+
+/* Custom Block Backgrounds */
+.bg-lime { background-color: var(--block-lime); color: var(--ink); }
+.bg-lilac { background-color: var(--block-lilac); color: var(--ink); }
+.bg-navy { background-color: var(--block-navy); color: var(--inverse-ink); }
+.bg-mint { background-color: var(--block-mint); color: var(--ink); }
+.bg-pink { background-color: var(--block-pink); color: var(--ink); }
+.bg-cream { background-color: var(--block-cream); color: var(--ink); }
+.bg-coral { background-color: var(--block-coral); color: var(--ink); }
+
+/* Component Tokens */
+
+.color-block {
+  padding: var(--space-xl);
+  border-radius: var(--radius-lg);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(0,0,0,0.1);
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.color-block:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: var(--on-primary);
+  border: none;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-xs);
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.2);
+}
+
+.btn-primary:hover {
+  background-color: #1d4ed8;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+  border-color: var(--ink);
+  background-color: rgba(0,0,0,0.02);
+}
+
+.btn-secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-inverse {
+  background-color: transparent;
+  color: var(--inverse-ink);
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  transition: all 0.2s ease;
+}
+
+.btn-inverse:hover {
+  background-color: rgba(255,255,255,0.1);
+  border-color: rgba(255,255,255,0.4);
+}
+
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-icon:hover {
+  transform: scale(1.05);
+  background-color: rgba(0,0,0,0.05) !important;
+}
+
+.tool-panel {
+  background-color: var(--canvas);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-soft);
+  transition: box-shadow 0.3s ease;
+}
+
+.tool-panel:hover {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.card {
+  background-color: var(--canvas);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+.tool-panel-soft {
+  background-color: var(--canvas);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+.card-interactive {
+  background-color: var(--canvas);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-crisp);
+  transition: transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.15s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-interactive:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px rgba(0,0,0,1);
+}
+
+.card-interactive:active {
+  transform: translate(0, 0);
+  box-shadow: var(--shadow-crisp);
+}
+
+.text-input {
+  width: 100%;
+  padding: 12px var(--space-md);
+  font-size: 16px;
+  font-family: inherit;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  background-color: var(--canvas);
+  color: var(--ink);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-sizing: border-box;
+}
+
+.text-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* Sidebar Specific */
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm);
+  border-radius: var(--radius-md);
+  color: var(--inverse-ink);
+  text-decoration: none;
+  font-weight: 500;
+  transition: background-color 0.2s ease, padding-left 0.2s ease;
+}
+
+.sidebar-link:hover {
+  background-color: rgba(255,255,255,0.1);
+  padding-left: 16px; /* Micro animation */
+}
+
+/* Data Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  text-align: left;
+  padding: var(--space-sm) var(--space-md);
+  font-size: 12px;
+  text-transform: uppercase;
+  color: gray;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--hairline);
+  background-color: var(--surface-soft);
+}
+
+td {
+  padding: var(--space-md);
+  border-bottom: 1px solid var(--hairline);
+  font-size: 15px;
+}
+
+tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+tbody tr:hover {
+  background-color: var(--surface-soft);
+}
+
+/* Base resets */
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+* {
+  box-sizing: border-box;
+}
