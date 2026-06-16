@@ -1,10 +1,11 @@
 import { Link } from "react-router-dom";
-import { Book, ArrowRight } from "lucide-react";
+import { Book, ArrowRight, Clock } from "lucide-react";
 
 export const CourseCard = ({ course }) => {
   // Use a deterministic background color for the icon block based on course title/id
   const colors = ["bg-lime", "bg-lilac", "bg-mint", "bg-pink", "bg-cream"];
   const colorClass = colors[course.title.charCodeAt(0) % colors.length];
+  const schedule = course.schedule || [];
 
   return (
     <Link to={`/courses/${course.id}`} style={{ textDecoration: "none", color: "inherit", display: "flex", flexDirection: "column", height: "100%" }}>
@@ -36,6 +37,22 @@ export const CourseCard = ({ course }) => {
             {course.description.length > 80 ? `${course.description.substring(0, 80)}...` : course.description}
           </p>
         </div>
+
+        {/* Schedule chips */}
+        {schedule.length > 0 && (
+          <div className="flex-col gap-xxs" style={{ marginTop: "var(--space-xs)" }}>
+            {schedule.map((s, i) => (
+              <div key={i} className="flex items-center gap-xs" style={{ fontSize: "12px", color: "var(--ink-secondary)" }}>
+                <Clock size={12} style={{ flexShrink: 0, color: "var(--primary)" }} />
+                <span style={{ fontWeight: 600 }}>{s.day}</span>
+                <span style={{ opacity: 0.5 }}>·</span>
+                <span>{s.time}</span>
+                <span style={{ opacity: 0.5 }}>·</span>
+                <span style={{ color: "var(--ink-muted)" }}>{s.room}</span>
+              </div>
+            ))}
+          </div>
+        )}
 
         {/* Lower Section / Action Link */}
         <div className="flex justify-between items-center mt-sm pt-sm" style={{ borderTop: "1px solid var(--hairline)" }}>

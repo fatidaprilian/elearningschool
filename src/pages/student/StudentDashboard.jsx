@@ -57,6 +57,47 @@ const StudentDashboard = () => {
             ))}
           </div>
 
+          {/* Gamification: Leaderboard Widget */}
+          <div className="tool-panel flex-col gap-sm" style={{ backgroundColor: "var(--surface-soft)", border: "2px solid var(--block-lilac)" }}>
+            <h4 className="flex items-center justify-between" style={{ margin: 0, color: "var(--ink)" }}>
+              <div className="flex items-center gap-sm">
+                <span style={{ fontSize: "20px" }}>🏆</span> Papan Peringkat
+              </div>
+            </h4>
+            <div className="flex-col gap-xs mt-xs">
+              {data.users
+                .filter(u => u.role === "student")
+                .sort((a, b) => (b.xp || 0) - (a.xp || 0))
+                .slice(0, 5)
+                .map((student, idx) => (
+                  <div key={student.id} className="flex items-center justify-between" style={{ 
+                    padding: "10px", 
+                    backgroundColor: idx === 0 ? "var(--block-lime)" : "var(--canvas)", 
+                    borderRadius: "var(--radius-sm)",
+                    border: idx === 0 ? "1px solid var(--ink)" : "1px solid var(--hairline)",
+                    boxShadow: idx === 0 ? "2px 2px 0px rgba(0,0,0,1)" : "none"
+                  }}>
+                    <div className="flex items-center gap-sm">
+                      <span style={{ fontWeight: 800, width: "20px", textAlign: "center", color: idx === 0 ? "var(--ink)" : "var(--ink-muted)" }}>
+                        {idx + 1}
+                      </span>
+                      <span style={{ fontWeight: idx === 0 ? 700 : 500 }}>
+                        {student.name.split(" ")[0]}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-xs">
+                      <span className="caption" style={{ backgroundColor: "rgba(0,0,0,0.1)", padding: "2px 8px", borderRadius: "10px", fontWeight: 700 }}>
+                        Lvl {Math.floor((student.xp || 0) / 100) + 1}
+                      </span>
+                      <span style={{ fontSize: "12px", fontWeight: 600, color: "var(--ink-secondary)" }}>
+                        {student.xp || 0} XP
+                      </span>
+                    </div>
+                  </div>
+              ))}
+            </div>
+          </div>
+
           <div className="tool-panel flex-col gap-sm">
             <h4 className="flex items-center gap-sm" style={{ margin: 0 }}><Calendar size={20} /> Tugas Mendatang</h4>
             {assignments.filter(a => a.status === "tertunda").map(assign => (

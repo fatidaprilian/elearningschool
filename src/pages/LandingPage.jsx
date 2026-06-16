@@ -152,7 +152,7 @@ const LandingPage = () => {
           <button type="submit" className="btn-primary mt-sm" style={{ width: "100%" }}>Masuk</button>
 
           <div className="caption mt-sm" style={{ textAlign: "center", color: "gray", textTransform: "none" }}>
-            Demo: budi@smk.edu, anton@smk.edu, admin@smk.edu (kata sandi: password)
+            Demo: budi@smk.edu, helzi@smk.edu, admin@smk.edu (kata sandi: password)
           </div>
         </form>
       </main>

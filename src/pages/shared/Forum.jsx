@@ -7,6 +7,7 @@ const Forum = () => {
   const { data, addThread } = useAppStore();
   const [showForm, setShowForm] = useState(false);
   const [newThread, setNewThread] = useState({ title: "", courseId: data.courses[0].id });
+  const [filterCourse, setFilterCourse] = useState("semua");
 
   const handlePost = () => {
     if (!newThread.title) return;
@@ -42,6 +43,20 @@ const Forum = () => {
         </div>
       )}
 
+      {/* Course Filter */}
+      <div className="flex items-center gap-sm">
+        <span style={{ fontWeight: 600 }}>Filter Diskusi:</span>
+        <select 
+          className="text-input" 
+          style={{ width: "auto", padding: "6px 12px" }}
+          value={filterCourse}
+          onChange={(e) => setFilterCourse(e.target.value)}
+        >
+          <option value="semua">Semua Kelas</option>
+          {data.courses.map(c => <option key={c.id} value={c.id}>{c.title}</option>)}
+        </select>
+      </div>
+
       <div className="tool-panel" style={{ padding: 0, overflow: "hidden" }}>
         <table>
           <thead>
@@ -54,7 +69,7 @@ const Forum = () => {
             </tr>
           </thead>
           <tbody>
-            {data.threads.map(t => {
+            {data.threads.filter(t => filterCourse === "semua" || t.courseId === filterCourse).map(t => {
               const author = data.users.find(u => u.id === t.authorId)?.name || "Anonim";
               const course = data.courses.find(c => c.id === t.courseId)?.title || "Umum";
               return (

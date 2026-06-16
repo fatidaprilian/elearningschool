@@ -47,36 +47,72 @@ const AdminDashboard = () => {
 
       <div className="flex gap-xl" style={{ flexWrap: "wrap", alignItems: "flex-start" }}>
         
-        {/* User Quick View */}
-        <div className="flex-col gap-sm" style={{ flex: 2, minWidth: "400px" }}>
-          <div className="flex justify-between items-center">
-            <h3 style={{ margin: 0 }}>Pengguna Terbaru</h3>
-            <Link to="/users"><button className="btn-tertiary-text">Lihat Semua &rarr;</button></Link>
-          </div>
-          <div className="tool-panel" style={{ padding: 0, overflow: "hidden" }}>
-            <table>
-              <thead>
-                <tr>
-                  <th>Nama</th>
-                  <th>Peran</th>
-                  <th>Email</th>
-                </tr>
-              </thead>
-              <tbody>
-                {data.users.slice(0, 4).map(u => (
-                  <tr key={u.id}>
-                    <td style={{ fontWeight: 500 }}>{u.name}</td>
-                    <td>
-                      <span className="caption" style={{ backgroundColor: u.role === "admin" ? "var(--block-pink)" : u.role === "teacher" ? "var(--block-mint)" : "var(--canvas)", border: "1px solid var(--hairline)", padding: "4px 8px", borderRadius: "var(--radius-pill)" }}>
-                        {u.role}
-                      </span>
-                    </td>
-                    <td style={{ color: "gray" }}>{u.email}</td>
+        {/* User Quick View & Analytics */}
+        <div className="flex-col gap-lg" style={{ flex: 2, minWidth: "400px" }}>
+          
+          <div className="flex-col gap-sm">
+            <div className="flex justify-between items-center">
+              <h3 style={{ margin: 0 }}>Pengguna Terbaru</h3>
+              <Link to="/users"><button className="btn-tertiary-text">Lihat Semua &rarr;</button></Link>
+            </div>
+            <div className="tool-panel" style={{ padding: 0, overflow: "hidden" }}>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nama</th>
+                    <th>Peran</th>
+                    <th>Email</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {data.users.slice(0, 4).map(u => (
+                    <tr key={u.id}>
+                      <td style={{ fontWeight: 500 }}>{u.name}</td>
+                      <td>
+                        <span className="caption" style={{ backgroundColor: u.role === "admin" ? "var(--block-pink)" : u.role === "teacher" ? "var(--block-mint)" : "var(--canvas)", border: "1px solid var(--hairline)", padding: "4px 8px", borderRadius: "var(--radius-pill)" }}>
+                          {u.role}
+                        </span>
+                      </td>
+                      <td style={{ color: "gray" }}>{u.email}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
+
+          <div className="flex-col gap-sm">
+            <h3 style={{ margin: 0 }}>Analitik Aktivitas Mingguan</h3>
+            <div className="tool-panel flex items-end gap-md" style={{ height: "200px", padding: "var(--space-md) var(--space-xl)", border: "2px solid var(--ink)", backgroundColor: "var(--surface-soft)" }}>
+              {[
+                { day: "Sen", val: 40 },
+                { day: "Sel", val: 65 },
+                { day: "Rab", val: 80 },
+                { day: "Kam", val: 55 },
+                { day: "Jum", val: 90 },
+                { day: "Sab", val: 30 },
+                { day: "Min", val: 15 }
+              ].map((d, i) => (
+                <div key={i} className="flex-col items-center gap-xs" style={{ flex: 1, height: "100%", justifyContent: "flex-end" }}>
+                  <div style={{ 
+                    width: "100%", 
+                    height: `${d.val}%`, 
+                    backgroundColor: "var(--block-lime)", 
+                    border: "2px solid var(--ink)",
+                    borderBottom: "none",
+                    borderTopLeftRadius: "var(--radius-sm)",
+                    borderTopRightRadius: "var(--radius-sm)",
+                    position: "relative",
+                    transition: "height 0.3s ease"
+                  }}>
+                    <span className="caption" style={{ position: "absolute", top: "-24px", left: "50%", transform: "translateX(-50%)", fontWeight: 700 }}>{d.val}</span>
+                  </div>
+                  <span className="caption" style={{ fontWeight: 600 }}>{d.day}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
         </div>
 
         {/* System Logs */}

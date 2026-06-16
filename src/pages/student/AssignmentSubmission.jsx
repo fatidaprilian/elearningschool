@@ -5,7 +5,7 @@ import { UploadCloud, CheckCircle } from "lucide-react";
 const AssignmentSubmission = () => {
   const { assignmentId } = useParams();
   const navigate = useNavigate();
-  const { data, updateAssignmentStatus } = useAppStore();
+  const { data, updateAssignmentStatus, addXP } = useAppStore();
   
   const id = assignmentId || data.assignments[0]?.id;
   const assignment = data.assignments.find(a => a.id === id);
@@ -15,6 +15,10 @@ const AssignmentSubmission = () => {
   const handleSimulateUpload = () => {
     // Simulate real interactivity by updating localStorage
     updateAssignmentStatus(id, "dikumpulkan");
+    
+    // Gamification Reward
+    const studentId = data.users.find(u => u.role === (localStorage.getItem("role") || "student"))?.id || "u1";
+    addXP(studentId, 50, `Tugas Dikumpulkan: ${assignment.title}`);
   };
 
   return (

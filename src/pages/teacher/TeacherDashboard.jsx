@@ -5,8 +5,9 @@ import { Users, BookOpen, FileEdit, Bell } from "lucide-react";
 const TeacherDashboard = () => {
   const { data } = useAppStore();
   
-  // Mock logic: get courses where teacher is "u3" (Pak Anton) for prototype
-  const teacherId = "u3"; 
+  // Dynamically get the logged in teacher ID
+  const currentUser = data.users.find(u => u.role === (localStorage.getItem("role") || "teacher"));
+  const teacherId = currentUser?.id || "u3"; 
   const myCourses = data.courses.filter(c => c.teacherId === teacherId);
   const totalStudents = myCourses.reduce((acc, curr) => acc + curr.studentsCount, 0);
 
@@ -83,6 +84,7 @@ const TeacherDashboard = () => {
           <h3 style={{ margin: 0 }}>Aksi Cepat</h3>
           <div className="tool-panel flex-col gap-md">
             <Link to="/teacher/attendance/c1"><button className="btn-secondary flex justify-between" style={{ width: "100%", backgroundColor: "var(--block-lime)", color: "var(--ink)", fontWeight: 700, border: "2px solid var(--ink)" }}><span>Kelola Absensi Harian</span> &rarr;</button></Link>
+            <Link to="/teacher/journal-review"><button className="btn-secondary flex justify-between" style={{ width: "100%", backgroundColor: "var(--block-pink)", color: "var(--ink)", fontWeight: 700, border: "2px solid var(--ink)" }}><span>Review Jurnal PKL</span> &rarr;</button></Link>
             <Link to="/teacher/materials"><button className="btn-secondary flex justify-between" style={{ width: "100%" }}><span>Unggah Materi</span> &rarr;</button></Link>
             <Link to="/teacher/assignments"><button className="btn-secondary flex justify-between" style={{ width: "100%" }}><span>Buat Tugas Baru</span> &rarr;</button></Link>
             <Link to="/teacher/quiz-builder"><button className="btn-secondary flex justify-between" style={{ width: "100%" }}><span>Pembuat Kuis</span> &rarr;</button></Link>

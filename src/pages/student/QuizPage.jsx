@@ -1,12 +1,12 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { Clock, ChevronRight, ChevronLeft } from "lucide-react";
+import { Clock, ChevronRight, ChevronLeft, CheckCircle } from "lucide-react";
 import { useAppStore } from "../../hooks/useAppStore";
 
 const QuizPage = () => {
   const { quizId } = useParams();
   const navigate = useNavigate();
-  const { data, submitQuiz } = useAppStore();
+  const { data, submitQuiz, addXP } = useAppStore();
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState({});
   const [submitted, setSubmitted] = useState(false);
@@ -34,16 +34,25 @@ const QuizPage = () => {
     // Get logged in user or default to budi
     const studentId = data.users.find(u => u.role === (localStorage.getItem("role") || "student"))?.id || "u1";
     submitQuiz(quiz.id, finalScore, studentId);
+    addXP(studentId, Math.round(finalScore / 2), `Kuis Selesai: ${quiz.title}`);
     
     setSubmitted(true);
   };
 
   if (submitted) {
     return (
-      <div className="flex-col items-center justify-center color-block bg-cream" style={{ minHeight: "60vh", textAlign: "center" }}>
-        <h2>Kuis Selesai!</h2>
-        <p style={{ color: "gray", fontSize: "20px" }}>Nilai Anda: <strong style={{ color: "var(--ink)" }}>{score} / 100</strong></p>
-        <button className="btn-primary mt-lg" onClick={() => navigate("/student-dashboard")}>Kembali ke Beranda</button>
+      <div className="tool-panel flex-col gap-lg" style={{ padding: "var(--space-xl)", alignItems: "center", textAlign: "center" }}>
+        <CheckCircle size={64} color="var(--semantic-success)" />
+        <div className="flex-col gap-xs">
+          <h2 style={{ margin: 0 }}>Kuis Selesai!</h2>
+          <p style={{ margin: 0, fontSize: "18px", color: "var(--ink-secondary)" }}>
+            Skor Anda: <strong style={{ color: "var(--ink)", fontSize: "24px" }}>{Math.round(score)}%</strong>
+          </p>
+          <div className="caption mt-sm" style={{ color: "var(--block-lime)", fontWeight: 700 }}>
+            + {Math.round(score / 2)} XP Diperoleh
+          </div>
+        </div>
+        <button className="btn-secondary mt-md" onClick={() => navigate(-1)}>Kembali ke Kelas</button>
       </div>
     );
   }
